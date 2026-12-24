@@ -9,7 +9,7 @@ public class PrintService {
     private static final double STUDENT_DISCOUNT = 0.1;
     private static final double URGENT_FEE = 100;
     private static final double DELIVERY_FEE = 200;
-    private final List<String> history = new ArrayList<>();
+    private final List<PrintOrder> history = new ArrayList<>();
 
     public int getHistorySize() {
         return history.size();
@@ -33,9 +33,8 @@ public class PrintService {
         }
         double total = calculateTotal(type, pages, customer, urgent, delivery);
 
-            String order = type + ";" + pages
-                    + ";" + customer + ";" + total;
-            history.add(order);
+        PrintOrder order = new PrintOrder(type, pages, customer, total);
+        history.add(order);
 
             System.out.println("Order created");
             System.out.println("Price: " + total);
@@ -76,7 +75,7 @@ public class PrintService {
     }
 
     public void printReport() {
-        for (String order : history) {
+        for (PrintOrder order : history) {
             System.out.println(order);
         }
     }
