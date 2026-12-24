@@ -99,18 +99,19 @@ class PrintServiceTest {
 
         service.submit("BW", 10, "STAFF", false, false);
 
-        assertEquals(0, anotherService.history.size());
+        assertEquals(1, service.getHistorySize());
+        assertEquals(0, anotherService.getHistorySize());
     }
 
     private void assertRejected(String type, int pages, String customer) {
-        int historySizeBefore = PrintService.history.size();
+        int historySizeBefore = service.getHistorySize();
 
         String result = service.submit(type, pages, customer, false, false);
 
         assertAll(
                 () -> assertFalse(result.startsWith("OK"),
                         "Недопустимая заявка не должна завершаться успехом"),
-                () -> assertEquals(historySizeBefore, PrintService.history.size(),
+                () -> assertEquals(historySizeBefore, service.getHistorySize(),
                         "Отклонённая заявка не должна сохраняться")
         );
     }

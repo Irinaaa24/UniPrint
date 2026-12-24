@@ -4,7 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PrintService {
-    public static List<String> history = new ArrayList<>();
+    private final List<String> history = new ArrayList<>();
+
+    public int getHistorySize() {
+        return history.size();
+    }
 
     public String submit(
             String type,
