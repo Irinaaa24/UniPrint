@@ -24,8 +24,95 @@ class PrintServiceTest {
     }
 
     @Test
+    void colorForStaff() {
+        assertAmount(150.0, service.submit("COLOR", 10, "STAFF", false, false));
+    }
+
+    @Test
+    void colorForStudentWithUrgent() {
+        assertAmount(235.0, service.submit("COLOR", 10, "STUDENT", true, false));
+    }
+
+    @Test
     void colorWithDelivery() {
         assertAmount(350.0, service.submit("COLOR", 10, "STAFF", false, true));
+    }
+
+    @Test
+    void rejectsZeroPages() {
+        assertRejected("BW", 0, "STAFF");
+    }
+
+    @Test
+    void rejectsNegativePages() {
+        assertRejected("BW", -10, "STAFF");
+    }
+
+    @Test
+    void rejectsMoreThan500Pages() {
+        assertRejected("BW", 501, "STAFF");
+    }
+
+    @Test
+    void rejectsUnknownPrintType() {
+        assertRejected("PHOTO", 10, "STAFF");
+    }
+
+    @Test
+    void rejectsUnknownCustomer() {
+        assertRejected("BW", 10, "OTHER");
+    }
+
+    @Test
+    void rejectsNullPrintType() {
+        assertRejected(null, 10, "STAFF");
+    }
+
+    // ДОП ПРОВЕРКИ
+    @Test
+    void acceptsMinimumPageCount() {
+        assertAmount(5.0, service.submit("BW", 1, "STAFF", false, false));
+    }
+    @Test
+    void acceptsMaximumPageCount() {
+        assertAmount(2500.0, service.submit("BW", 500, "STAFF", false, false));
+    }
+    @Test
+    void urgentAndDeliveryAreAddedTogether() {
+        assertAmount(350.0, service.submit("BW", 10, "STAFF", true, true));
+    }
+    @Test
+    void studentDiscountDoesNotApplyToAdditionalServices() {
+        assertAmount(345.0, service.submit("BW", 10, "STUDENT", true, true));
+    }
+    @Test
+    void studentAndStaffHaveDifferentPrices() {
+        String staffResult = service.submit("BW", 10, "STAFF", false, false);
+        String studentResult = service.submit("BW", 10, "STUDENT", false, false);
+
+        assertAmount(50.0, staffResult);
+        assertAmount(45.0, studentResult);
+    }
+    @Test
+    void separateServicesShouldHaveIndependentHistory() {
+        PrintService anotherService = new PrintService();
+
+        service.submit("BW", 10, "STAFF", false, false);
+
+        assertEquals(0, anotherService.history.size());
+    }
+
+    private void assertRejected(String type, int pages, String customer) {
+        int historySizeBefore = PrintService.history.size();
+
+        String result = service.submit(type, pages, customer, false, false);
+
+        assertAll(
+                () -> assertFalse(result.startsWith("OK"),
+                        "Недопустимая заявка не должна завершаться успехом"),
+                () -> assertEquals(historySizeBefore, PrintService.history.size(),
+                        "Отклонённая заявка не должна сохраняться")
+        );
     }
 
     private void assertAmount(double expected, String result) {
