@@ -12,6 +12,16 @@ public class PrintService {
             String customer,
             boolean urgent,
             boolean delivery) {
+
+        if (!"BW".equals(type) && !"COLOR".equals(type)) {
+            return "ERROR: Unknown print type";
+        }
+        if (pages < 1 || pages > 500) {
+            return "ERROR: Invalid page count";
+        }
+        if (!"STUDENT".equals(customer) && !"STAFF".equals(customer)) {
+            return "ERROR: Unknown customer";
+        }
         try {
             double total = 0;
 
