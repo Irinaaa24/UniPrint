@@ -28,11 +28,11 @@ public class PrintService {
                 }
             } else {
                 total = pages * 15;
-                if (urgent) {
-                    total += 100;
-                }
                 if (customer.equals("STUDENT")) {
                     total = total - total * 0.1;
+                }
+                if (urgent) {
+                    total += 100;
                 }
                 if (delivery) {
                     total += 200;
