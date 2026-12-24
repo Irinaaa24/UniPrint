@@ -26,7 +26,6 @@ public class PrintService {
         if (!"STUDENT".equals(customer) && !"STAFF".equals(customer)) {
             return "ERROR: Unknown customer";
         }
-        try {
             double total = 0;
 
             if (type.equals("BW")) {
@@ -61,9 +60,6 @@ public class PrintService {
             System.out.println("Price: " + total);
 
             return "OK:" + total;
-        } catch (Exception e) {
-            return "OK";
-        }
     }
 
     public void printReport() {
