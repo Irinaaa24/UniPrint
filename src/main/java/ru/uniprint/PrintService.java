@@ -45,30 +45,26 @@ public class PrintService {
             boolean urgent,
             boolean delivery) {
 
-        double total = 0;
+        double pricePerPage;
 
         if (type.equals("BW")) {
-            total = pages * 5;
-            if (customer.equals("STUDENT")) {
-                total = total - total * 0.1;
-            }
-            if (urgent) {
-                total += 100;
-            }
-            if (delivery) {
-                total += 200;
-            }
+            pricePerPage = 5;
         } else {
-            total = pages * 15;
-            if (customer.equals("STUDENT")) {
-                total = total - total * 0.1;
-            }
-            if (urgent) {
-                total += 100;
-            }
-            if (delivery) {
-                total += 200;
-            }
+            pricePerPage = 15;
+        }
+
+        double total = pages * pricePerPage;
+
+        if (customer.equals("STUDENT")) {
+            total = total - total * 0.1;
+        }
+
+        if (urgent) {
+            total += 100;
+        }
+
+        if (delivery) {
+            total += 200;
         }
 
         return total;
