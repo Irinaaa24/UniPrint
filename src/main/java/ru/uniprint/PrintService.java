@@ -26,31 +26,7 @@ public class PrintService {
         if (!"STUDENT".equals(customer) && !"STAFF".equals(customer)) {
             return "ERROR: Unknown customer";
         }
-            double total = 0;
-
-            if (type.equals("BW")) {
-                total = pages * 5;
-                if (customer.equals("STUDENT")) {
-                    total = total - total * 0.1;
-                }
-                if (urgent) {
-                    total += 100;
-                }
-                if (delivery) {
-                    total += 200;
-                }
-            } else {
-                total = pages * 15;
-                if (customer.equals("STUDENT")) {
-                    total = total - total * 0.1;
-                }
-                if (urgent) {
-                    total += 100;
-                }
-                if (delivery) {
-                    total += 200;
-                }
-            }
+        double total = calculateTotal(type, pages, customer, urgent, delivery);
 
             String order = type + ";" + pages
                     + ";" + customer + ";" + total;
@@ -60,6 +36,42 @@ public class PrintService {
             System.out.println("Price: " + total);
 
             return "OK:" + total;
+    }
+
+    private double calculateTotal(
+            String type,
+            int pages,
+            String customer,
+            boolean urgent,
+            boolean delivery) {
+
+        double total = 0;
+
+        if (type.equals("BW")) {
+            total = pages * 5;
+            if (customer.equals("STUDENT")) {
+                total = total - total * 0.1;
+            }
+            if (urgent) {
+                total += 100;
+            }
+            if (delivery) {
+                total += 200;
+            }
+        } else {
+            total = pages * 15;
+            if (customer.equals("STUDENT")) {
+                total = total - total * 0.1;
+            }
+            if (urgent) {
+                total += 100;
+            }
+            if (delivery) {
+                total += 200;
+            }
+        }
+
+        return total;
     }
 
     public void printReport() {
