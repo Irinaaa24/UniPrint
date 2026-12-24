@@ -4,6 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PrintService {
+    private static final double BW_PRICE = 5;
+    private static final double COLOR_PRICE = 15;
+    private static final double STUDENT_DISCOUNT = 0.1;
+    private static final double URGENT_FEE = 100;
+    private static final double DELIVERY_FEE = 200;
     private final List<String> history = new ArrayList<>();
 
     public int getHistorySize() {
@@ -48,23 +53,23 @@ public class PrintService {
         double pricePerPage;
 
         if (type.equals("BW")) {
-            pricePerPage = 5;
+            pricePerPage = BW_PRICE;
         } else {
-            pricePerPage = 15;
+            pricePerPage = COLOR_PRICE;
         }
 
         double total = pages * pricePerPage;
 
         if (customer.equals("STUDENT")) {
-            total = total - total * 0.1;
+            total = total - total * STUDENT_DISCOUNT;
         }
 
         if (urgent) {
-            total += 100;
+            total += URGENT_FEE;
         }
 
         if (delivery) {
-            total += 200;
+            total += DELIVERY_FEE;
         }
 
         return total;
