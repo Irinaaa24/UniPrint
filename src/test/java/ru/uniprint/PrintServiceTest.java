@@ -2,6 +2,8 @@ package ru.uniprint;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import java.util.ArrayList;
+import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class PrintServiceTest {
@@ -119,5 +121,37 @@ class PrintServiceTest {
     private void assertAmount(double expected, String result) {
         assertTrue(result.startsWith("OK:"));
         assertEquals(expected, Double.parseDouble(result.substring(3)), 0.000001);
+    }
+    @Test
+    void saveFailureShouldNotReturnSuccess() {
+        OrderRepository failingRepository = new OrderRepository() {
+            @Override
+            public void save(PrintOrder order) {
+                throw new IllegalStateException("Storage failure");
+            }
+
+            @Override
+            public List<PrintOrder> findAll() {
+                return new ArrayList<>();
+            }
+
+            @Override
+            public int count() {
+                return 0;
+            }
+
+            @Override
+            public void clear() {
+            }
+        };
+
+        PrintService failingService = new PrintService(failingRepository);
+
+        assertThrows(
+                IllegalStateException.class,
+                () -> failingService.submit("BW", 10, "STAFF", false, false)
+        );
+
+        assertEquals(0, failingService.getHistorySize());
     }
 }
