@@ -105,6 +105,27 @@ class PrintServiceTest {
         assertEquals(0, anotherService.getHistorySize());
     }
 
+    @Test
+    void blackAndWhiteForTeacher() {
+        String result = service.submit("BW", 10, "TEACHER", false, false);
+
+        assertEquals("OK:42.5", result);
+    }
+
+    @Test
+    void colorForTeacher() {
+        String result = service.submit("COLOR", 10, "TEACHER", false, false);
+
+        assertEquals("OK:127.5", result);
+    }
+
+    @Test
+    void colorForTeacherWithUrgent() {
+        String result = service.submit("COLOR", 10, "TEACHER", true, false);
+
+        assertEquals("OK:227.5", result);
+    }
+
     private void assertRejected(String type, int pages, String customer) {
         int historySizeBefore = service.getHistorySize();
 
