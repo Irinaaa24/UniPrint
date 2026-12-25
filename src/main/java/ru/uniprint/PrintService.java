@@ -7,6 +7,10 @@ public class PrintService {
     private static final double STUDENT_DISCOUNT = 0.1;
     private static final double URGENT_FEE = 100;
     private static final double DELIVERY_FEE = 200;
+    private static final String BW_TYPE = "BW";
+    private static final String COLOR_TYPE = "COLOR";
+    private static final String STUDENT_CUSTOMER = "STUDENT";
+    private static final String STAFF_CUSTOMER = "STAFF";
     private final OrderRepository repository;
 
     public PrintService() {
@@ -28,13 +32,13 @@ public class PrintService {
             boolean urgent,
             boolean delivery) {
 
-        if (!"BW".equals(type) && !"COLOR".equals(type)) {
+        if (!BW_TYPE.equals(type) && !COLOR_TYPE.equals(type)) {
             return "ERROR: Unknown print type";
         }
         if (pages < 1 || pages > 500) {
             return "ERROR: Invalid page count";
         }
-        if (!"STUDENT".equals(customer) && !"STAFF".equals(customer)) {
+        if (!STUDENT_CUSTOMER.equals(customer) && !STAFF_CUSTOMER.equals(customer)) {
             return "ERROR: Unknown customer";
         }
         double total = calculateTotal(type, pages, customer, urgent, delivery);
@@ -55,7 +59,7 @@ public class PrintService {
 
         double pricePerPage;
 
-        if (type.equals("BW")) {
+        if (BW_TYPE.equals(type)) {
             pricePerPage = BW_PRICE;
         } else {
             pricePerPage = COLOR_PRICE;
@@ -63,7 +67,7 @@ public class PrintService {
 
         double total = pages * pricePerPage;
 
-        if (customer.equals("STUDENT")) {
+        if (STUDENT_CUSTOMER.equals(customer)) {
             total = total - total * STUDENT_DISCOUNT;
         }
 
