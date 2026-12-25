@@ -42,8 +42,6 @@ public class PrintService {
         PrintOrder order = new PrintOrder(type, pages, customer, total);
         repository.save(order);
 
-            System.out.println("Order created");
-            System.out.println("Price: " + total);
 
             return "OK:" + total;
     }
